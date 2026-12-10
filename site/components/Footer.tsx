@@ -44,7 +44,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-2 text-sm">
               <li><a className="link-u text-white" href={telLink()}>{b.phone.display}</a></li>
               <li><a className="link-u text-white" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              <li><a className="link-u break-all text-white" href={mailLink()}>{b.email}</a></li>
+              {b.email ? <li><a className="link-u break-all text-white" href={mailLink()}>{b.email}</a></li> : <li className="text-mute">Email: to be confirmed</li>}
             </ul>
           </div>
           <div className="md:col-span-2">

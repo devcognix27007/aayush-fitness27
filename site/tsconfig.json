@@ -26,9 +26,6 @@
     "paths": {
       "@/*": [
         "./*"
-      ],
-      "@gym-profile": [
-        "./content/gyms/aayush.ts"
       ]
     }
   },

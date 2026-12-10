@@ -16,7 +16,7 @@ export default function Terms() {
         { h: "Memberships and pricing", p: ["Membership plans, programmes, timings and prices are subject to change and are confirmed directly by the gym. Nothing on this site is an offer or a contract; membership terms are agreed at the gym."] },
         { h: "Images", p: ["Some images on this site are representative and may not depict the actual gym, its members or staff. They are labelled where this applies."] },
         { h: "Links", p: ["This site links to third-party services (such as Google Maps, WhatsApp and social media). We are not responsible for their content or practices."] },
-        { h: "Contact and jurisdiction", p: [`Questions about these terms: ${b.email}. These terms are governed by the laws of India, with courts in ${b.legal.jurisdiction} having jurisdiction.`] },
+        { h: "Contact and jurisdiction", p: [`Questions about these terms: ${b.email || `${b.phone.display} (phone/WhatsApp)`}. These terms are governed by the laws of India, with courts in ${b.legal.jurisdiction} having jurisdiction.`] },
       ]}
     />
   );

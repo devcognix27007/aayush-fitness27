@@ -17,7 +17,11 @@ export default function Contact() {
         <div className="grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-3">
           <a href={telLink()} className="group bg-ink p-8 hover:bg-coal"><p className="eyebrow">Call</p><p className="mt-4 font-display text-3xl uppercase group-hover:text-ember">{b.phone.display}</p></a>
           <a href={waLink(`Hi ${b.shortName}, I have a question.`)} target="_blank" rel="noopener noreferrer" className="group bg-ink p-8 hover:bg-coal"><p className="eyebrow">WhatsApp</p><p className="mt-4 flex items-center gap-3 font-display text-3xl uppercase group-hover:text-ember"><IconWhatsApp className="h-6 w-6" /> Message us</p></a>
-          <a href={mailLink()} className="group bg-ink p-8 hover:bg-coal"><p className="eyebrow">Email</p><p className="mt-4 break-all text-lg group-hover:text-ember">{b.email}</p></a>
+          {b.email ? (
+            <a href={mailLink()} className="group bg-ink p-8 hover:bg-coal"><p className="eyebrow">Email</p><p className="mt-4 break-all text-lg group-hover:text-ember">{b.email}</p></a>
+          ) : (
+            <div className="bg-ink p-8"><p className="eyebrow">Email</p><p className="mt-4 text-lg text-mute">To be confirmed</p></div>
+          )}
         </div>
       </section>
       <section className="wrap grid gap-14 py-12 md:grid-cols-2 md:py-20">

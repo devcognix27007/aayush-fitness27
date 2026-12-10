@@ -5,6 +5,7 @@ Static, ultra-premium marketing site (Next.js 14 App Router · TypeScript · Tai
 profile file, so the same code can be rebuilt as a pitch demo for any gym.
 
 Live (Aayush): https://devcognix27007.github.io/aayush-fitness27/
+Demo (Fitness World Gym): https://devcognix27007.github.io/fitness-world-gym/ — profile `content/gyms/fitness-world-gym.ts`
 
 ## Where content lives
 
@@ -12,6 +13,7 @@ Live (Aayush): https://devcognix27007.github.io/aayush-fitness27/
 | --- | --- |
 | `content/gyms/<slug>.ts` | **All** business data for one gym: name, logo text, tagline, address, maps query, phone/WhatsApp, email, hours, socials, rating (optional), programmes (with `confirmed` flags), memberships, trainers, testimonials, gallery, blog posts, hero copy, accent colour, SEO keywords, `demo` flag |
 | `content/types.ts` | The `GymProfile` type (documented field by field) |
+| `content/gym-profile.d.ts` | Types the `@gym-profile` module. It is a webpack alias (next.config.mjs), **not** a tsconfig path — a tsconfig path overrides the alias and pins every build to one gym |
 | `content/business.ts` | Loads the profile chosen by the `GYM` env var. Components/pages import only from here |
 | `public/gyms/<slug>/` | That gym's images (only the selected gym's folder is shipped on deploy) |
 
@@ -24,6 +26,7 @@ No gym-specific text is hard-coded in `app/` or `components/`.
 - Programmes with `confirmed: false` show an "Ask about availability" tag.
 - `memberships[].price` — leave undefined to show "Enquire for current pricing".
 - `trainers` / `testimonials` only render entries with `verified: true` / `consent: true`; otherwise an elegant "coming soon" state with a consent note is shown.
+- `email` is optional — when omitted the site shows "Email: to be confirmed" and drops all mailto links.
 - Blog posts with `draft: true` show a "Draft — pending owner review" label.
 
 ## Run locally

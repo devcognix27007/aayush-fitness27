@@ -120,7 +120,8 @@ export interface GymProfile {
   phone: { display: string; e164: string; ownerToConfirm?: boolean };
   /** Digits only incl. country code, used for wa.me links */
   whatsapp: string;
-  email: string;
+  /** Omit when unknown: the site shows "Email: to be confirmed" and drops every mailto link. */
+  email?: string;
 
   hours: HoursRow[];
   hoursNote?: string;

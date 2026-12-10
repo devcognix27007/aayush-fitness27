@@ -98,7 +98,7 @@ export default function LeadForm({ kind, id, defaultInterest }: { kind: FormKind
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="btn-primary" href={waLink(summary)} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
-          <a className="btn-ghost" href={mailLink(`${TITLES[kind]} — website`, summary)}>Send by Email</a>
+          {business.email && <a className="btn-ghost" href={mailLink(`${TITLES[kind]} — website`, summary)}>Send by Email</a>}
         </div>
         <button type="button" onClick={() => setState("idle")} className="link-u mt-8 text-xs uppercase tracking-[0.16em] text-mute">Edit details</button>
       </div>

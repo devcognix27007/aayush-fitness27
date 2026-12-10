@@ -36,7 +36,7 @@ export function localBusinessJsonLd() {
     image: absUrl("/").replace(/\/$/, "") + b.heroImage,
     logo: absUrl("/").replace(/\/$/, "") + "/logo.svg",
     telephone: b.phone.e164,
-    email: b.email,
+    ...(b.email ? { email: b.email } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: `${b.address.street}, ${b.address.locality}`,
