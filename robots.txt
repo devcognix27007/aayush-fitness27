@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://devcognix27007.github.io/aayush-fitness27/sitemap.xml
