@@ -18,8 +18,8 @@ export default function ProgrammeCard({ p, index }: { p: Programme; index: numbe
       {!p.confirmed && (
         <span className="absolute right-5 top-5 border border-white/20 bg-ink/60 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-mute">Ask about availability</span>
       )}
-      <div className="relative p-6">
-        <h3 className="display text-[2rem] md:text-[2.25rem]">{p.name}</h3>
+      <div className="relative min-w-0 p-5 sm:p-6">
+        <h3 className="display text-[clamp(1.75rem,7vw,2.25rem)]">{p.name}</h3>
         <p className="mt-3 max-h-0 overflow-hidden text-sm leading-relaxed text-white/80 opacity-0 transition-all duration-500 group-hover:max-h-32 group-hover:opacity-100 group-focus-visible:max-h-32 group-focus-visible:opacity-100 max-md:max-h-32 max-md:opacity-100">{p.short}</p>
         <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ember">
           Explore <IconArrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

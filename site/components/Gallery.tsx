@@ -38,7 +38,7 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
               aria-label={`Open image: ${im.alt}`}
             >
               <Image src={asset(im.src)} alt={im.alt} width={1408} height={im.tall ? 1600 : 768} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className={`w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04] ${im.tall ? "aspect-[4/5]" : "aspect-[16/10]"}`} />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent p-4 text-left">
+              <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-3 gap-y-1 bg-gradient-to-t from-ink/90 to-transparent p-4 text-left">
                 <span className="font-display text-xl uppercase tracking-wide">{im.caption}</span>
                 {im.representative && <span className="text-[10px] uppercase tracking-[0.16em] text-mute">Representative image</span>}
               </span>
@@ -49,8 +49,8 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
       {cur && (
         <div role="dialog" aria-modal="true" aria-label={cur.alt} className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm" onClick={close}>
           <figure className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
-            <Image src={asset(cur.src)} alt={cur.alt} width={1408} height={768} sizes="100vw" className="max-h-[80vh] w-full object-contain" />
-            <figcaption className="mt-4 flex items-center justify-between text-sm text-mute">
+            <Image src={asset(cur.src)} alt={cur.alt} width={1408} height={768} sizes="100vw" className="max-h-[80vh] max-h-[80dvh] w-full object-contain" />
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-mute">
               <span><span className="font-display text-lg uppercase text-white">{cur.caption}</span>{cur.representative && " · Representative image"}</span>
               <span>{(idx ?? 0) + 1} / {images.length}</span>
             </figcaption>

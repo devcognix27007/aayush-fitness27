@@ -1,9 +1,12 @@
 name: Deploy marketing site (site/) to gh-pages
 
+# Deploys the AAYUSH profile only. Template edits under site/** no longer auto-deploy
+# (other gyms' demo work shouldn't republish Aayush). Run manually from the Actions tab
+# to ship template changes to Aayush, or it runs when the Aayush profile itself changes.
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/content/gyms/aayush.ts"]
   workflow_dispatch:
 
 permissions:

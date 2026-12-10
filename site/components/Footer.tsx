@@ -7,10 +7,10 @@ import { IconFacebook, IconInstagram } from "./Icons";
 export default function Footer() {
   const b = business;
   return (
-    <footer className="border-t border-white/10 bg-ink pb-28 pt-20 md:pb-10">
+    <footer className="border-t border-white/10 bg-ink pb-[calc(7rem+env(safe-area-inset-bottom))] pt-16 sm:pt-20 md:pb-10">
       <div className="wrap">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 [&>*]:min-w-0">
+          <div className="sm:col-span-2 lg:col-span-5">
             <Logo className="text-[30px]" />
             <p className="mt-5 max-w-sm font-display text-2xl uppercase leading-tight text-white/90">{b.tagline}</p>
             <div className="mt-8 flex gap-3">
@@ -26,7 +26,7 @@ export default function Footer() {
               )}
             </div>
           </div>
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className="eyebrow">Visit</h2>
             <address className="mt-5 text-sm not-italic leading-relaxed text-mute">
               {fullAddress()}
@@ -35,11 +35,11 @@ export default function Footer() {
             <h2 className="eyebrow mt-8">Hours</h2>
             <ul className="mt-4 space-y-1 text-sm text-mute">
               {b.hours.map((h) => (
-                <li key={h.label} className="flex justify-between gap-6"><span>{h.label}</span><span className="text-white/90">{h.closed ? "Closed" : `${fmtTime(h.opens)} – ${fmtTime(h.closes)}`}</span></li>
+                <li key={h.label} className="flex flex-wrap justify-between gap-x-6"><span>{h.label}</span><span className="text-white/90">{h.closed ? "Closed" : `${fmtTime(h.opens)} – ${fmtTime(h.closes)}`}</span></li>
               ))}
             </ul>
           </div>
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h2 className="eyebrow">Contact</h2>
             <ul className="mt-5 space-y-2 text-sm">
               <li><a className="link-u text-white" href={telLink()}>{b.phone.display}</a></li>
@@ -47,18 +47,18 @@ export default function Footer() {
               {b.email ? <li><a className="link-u break-all text-white" href={mailLink()}>{b.email}</a></li> : <li className="text-mute">Email: to be confirmed</li>}
             </ul>
           </div>
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h2 className="eyebrow">Explore</h2>
-            <ul className="mt-5 space-y-2 text-sm text-mute">
+            <ul className="mt-3 text-sm text-mute">
               {[["/programmes/", "Programmes"], ["/memberships/", "Memberships"], ["/personal-training/", "Personal Training"], ["/gallery/", "Gallery"], ["/blog/", "Journal"], ["/contact/", "Contact"]].map(([h, l]) => (
-                <li key={h}><Link className="hover:text-white" href={h}>{l}</Link></li>
+                <li key={h}><Link className="inline-flex min-h-[40px] items-center hover:text-white" href={h}>{l}</Link></li>
               ))}
             </ul>
           </div>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-mute sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {b.name}. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link href="/privacy-policy/" className="hover:text-white">Privacy Policy</Link>
             <Link href="/terms/" className="hover:text-white">Terms</Link>
             <span aria-label={`Website developed by ${b.agency.name}`} className="inline-flex items-center gap-2 rounded-full border border-ember/30 bg-coal px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white">

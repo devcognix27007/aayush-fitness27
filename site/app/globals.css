@@ -7,25 +7,42 @@
   color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { @apply bg-ink text-white font-sans antialiased; text-rendering: optimizeLegibility; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Never allow sideways scroll; `clip` (unlike hidden) keeps the sticky header working. */
+body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+body { @apply bg-ink text-white font-sans antialiased; text-rendering: optimizeLegibility; overflow-wrap: break-word; }
+/* Long words, URLs and emails wrap instead of pushing the layout wider. */
+h1, h2, h3, h4, p, li, dd, dt, td, th, address, blockquote, figcaption, label { overflow-wrap: break-word; }
+a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }
+img, svg, video, iframe, canvas { max-width: 100%; }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+/* iOS: anything under 16px zooms the page on focus. */
+input, select, textarea { font-size: max(16px, 1rem); }
 ::selection { background: rgb(var(--accent-rgb)); color: #080808; }
 
 :focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 3px; border-radius: 2px; }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-mega text-mute; }
-  .eyebrow::before { content: ""; @apply block h-px w-8 bg-ember; }
-  .display { @apply font-display uppercase leading-[0.9] tracking-[0.01em]; }
-  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-6 text-[13px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 ease-out; }
+  .wrap { @apply mx-auto w-full max-w-site; min-width: 0;
+    padding-left: max(clamp(1rem, 0.4rem + 3vw, 3rem), env(safe-area-inset-left));
+    padding-right: max(clamp(1rem, 0.4rem + 3vw, 3rem), env(safe-area-inset-right)); }
+  .eyebrow { @apply inline-flex max-w-full items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-mute sm:tracking-mega; }
+  .eyebrow::before { content: ""; @apply block h-px w-6 shrink-0 bg-ember sm:w-8; }
+  /* Big display type: never wider than its box; a word longer than the line breaks rather than overflowing. */
+  .display { @apply font-display uppercase leading-[0.92] tracking-[0.01em]; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+  .btn { @apply inline-flex min-h-[48px] max-w-full items-center justify-center gap-2 px-6 py-2 text-center text-[13px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 ease-out; }
   .btn-primary { @apply btn bg-ember text-ink hover:bg-white; }
   .btn-ghost { @apply btn border border-white/25 text-white hover:border-white hover:bg-white hover:text-ink; }
   .link-u { @apply relative; }
   .link-u::after { content: ""; @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-ember transition-transform duration-300; }
   .link-u:hover::after { @apply scale-x-100; }
-  .field { @apply w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/35 transition-colors focus:border-ember focus:outline-none focus:ring-0; }
+  .field { @apply min-h-[48px] w-full min-w-0 max-w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/35 transition-colors focus:border-ember focus:outline-none focus:ring-0; }
   .label { @apply mb-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-mute; }
+  /* Full-height hero: svh avoids the mobile URL-bar jump; vh is the fallback. Content taller than this simply grows the section. */
+  .hero-min { min-height: 100vh; min-height: 100svh; }
+  @media (orientation: landscape) and (max-height: 520px) { .hero-min { min-height: 0; } }
   .grain { position: relative; }
   .grain::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
@@ -44,6 +61,7 @@ body { @apply bg-ink text-white font-sans antialiased; text-rendering: optimizeL
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero-img, .hero-rise { animation: none !important; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }

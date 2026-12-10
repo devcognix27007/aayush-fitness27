@@ -24,7 +24,7 @@ export default function Post({ params }: { params: { slug: string } }) {
       <header className="wrap max-w-4xl pb-10 pt-16 md:pt-24">
         <Link href="/blog/" className="eyebrow hover:text-white">Journal</Link>
         {p.draft && <p className="mt-6 inline-block border border-ember/40 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-ember">Draft — pending owner review</p>}
-        <h1 className="display mt-6 text-[clamp(2.6rem,7vw,5.5rem)]">{p.title}</h1>
+        <h1 className="display mt-6 text-[clamp(2.25rem,8vw,5.5rem)]">{p.title}</h1>
         <p className="mt-6 text-sm uppercase tracking-[0.16em] text-mute">{new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · {p.readMins} min read</p>
       </header>
       <div className="wrap max-w-5xl"><div className="relative aspect-[16/8] overflow-hidden bg-coal"><Image src={asset(p.image)} alt={p.imageAlt} fill priority sizes="100vw" className="object-cover" /></div></div>

@@ -8,7 +8,7 @@ export default function ComingSoon({ title, text, consent }: { title: string; te
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <p className="eyebrow">Coming soon</p>
-          <h2 className="display mt-5 text-[clamp(2.4rem,5vw,4rem)]">{title}</h2>
+          <h2 className="display mt-5 text-[clamp(2.25rem,8vw,4rem)]">{title}</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-mute">{text}</p>
         </div>
         <div className="md:col-span-5">

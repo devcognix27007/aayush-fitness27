@@ -88,9 +88,9 @@ export default function LeadForm({ kind, id, defaultInterest }: { kind: FormKind
 
   if (state === "done" || state === "error") {
     return (
-      <div id={id} className="border border-white/10 bg-coal p-8 md:p-10" role="status" aria-live="polite">
+      <div id={id} className="border border-white/10 bg-coal p-5 sm:p-8 md:p-10" role="status" aria-live="polite">
         <p className="eyebrow">{state === "done" ? "Almost there" : "Let's try another way"}</p>
-        <h3 className="display mt-4 text-4xl">{state === "done" ? (API_ENDPOINT ? "Thank you." : "Send it on WhatsApp.") : "Send it directly."}</h3>
+        <h3 className="display mt-4 text-[clamp(2rem,8vw,2.25rem)]">{state === "done" ? (API_ENDPOINT ? "Thank you." : "Send it on WhatsApp.") : "Send it directly."}</h3>
         <p className="mt-4 max-w-lg text-mute">
           {API_ENDPOINT && state === "done"
             ? "Your details have reached our team. We'll get back to you shortly."
@@ -100,14 +100,14 @@ export default function LeadForm({ kind, id, defaultInterest }: { kind: FormKind
           <a className="btn-primary" href={waLink(summary)} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
           {business.email && <a className="btn-ghost" href={mailLink(`${TITLES[kind]} — website`, summary)}>Send by Email</a>}
         </div>
-        <button type="button" onClick={() => setState("idle")} className="link-u mt-8 text-xs uppercase tracking-[0.16em] text-mute">Edit details</button>
+        <button type="button" onClick={() => setState("idle")} className="link-u mt-6 inline-flex min-h-[44px] items-center text-xs uppercase tracking-[0.16em] text-mute">Edit details</button>
       </div>
     );
   }
 
   return (
-    <form id={id} onSubmit={onSubmit} noValidate className="relative scroll-mt-28 border border-white/10 bg-coal p-6 sm:p-8 md:p-10" aria-describedby={`${kind}-note`}>
-      <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+    <form id={id} onSubmit={onSubmit} noValidate className="relative scroll-mt-28 border border-white/10 bg-coal p-5 sm:p-8 md:p-10" aria-describedby={`${kind}-note`}>
+      <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 [&>*]:min-w-0">
         <div>
           <label className="label" htmlFor={`${kind}-name`}>Full name *</label>
           <input id={`${kind}-name`} name="name" autoComplete="name" required className="field" placeholder="Your name" />
@@ -192,8 +192,8 @@ export default function LeadForm({ kind, id, defaultInterest }: { kind: FormKind
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
-      <label className="mt-8 flex items-start gap-3 text-sm text-mute">
-        <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-ember" />
+      <label className="mt-8 flex cursor-pointer items-start gap-3 py-1 text-sm text-mute">
+        <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-ember" />
         <span>I agree to {business.name} contacting me about this enquiry by phone, WhatsApp or email.</span>
       </label>
       <p id={`${kind}-note`} className="mt-3 text-xs text-mute/80">
@@ -201,7 +201,7 @@ export default function LeadForm({ kind, id, defaultInterest }: { kind: FormKind
       </p>
       {err && <p role="alert" className="mt-4 text-sm text-ember">{err}</p>}
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn-primary" disabled={state === "sending"}>
+        <button type="submit" className="btn-primary w-full sm:w-auto" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : kind === "visit" ? visitCta : kind === "join" ? "Request Membership Details" : "Send Enquiry"}
         </button>
         {!API_ENDPOINT && <span className="text-xs text-mute">Opens WhatsApp with your message ready to send.</span>}

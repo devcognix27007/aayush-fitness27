@@ -10,10 +10,10 @@ export default function PageHero({ eyebrow, title, intro, image, imageAlt }: { e
           <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/70 to-ink" />
         </div>
       )}
-      <div className="wrap relative pb-16 pt-24 md:pb-24 md:pt-36">
+      <div className="wrap relative min-w-0 pb-14 pt-20 sm:pt-24 md:pb-24 md:pt-36">
         <p className="eyebrow hero-rise">{eyebrow}</p>
-        <h1 className="display hero-rise mt-6 max-w-5xl text-[clamp(3rem,9vw,7.5rem)]" style={{ ["--d" as string]: "80ms" }}>{title}</h1>
-        {intro && <p className="hero-rise mt-6 max-w-2xl text-lg leading-relaxed text-mute" style={{ ["--d" as string]: "160ms" }}>{intro}</p>}
+        <h1 className="display hero-rise mt-6 max-w-[min(100%,64rem)] text-[clamp(2.5rem,10vw,7.5rem)]" style={{ ["--d" as string]: "80ms" }}>{title}</h1>
+        {intro && <p className="hero-rise mt-6 max-w-2xl text-[clamp(1rem,0.9rem+0.5vw,1.125rem)] leading-relaxed text-mute" style={{ ["--d" as string]: "160ms" }}>{intro}</p>}
       </div>
     </section>
   );

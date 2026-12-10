@@ -51,7 +51,7 @@ export default function ProgrammePage({ params }: { params: { slug: string } }) 
       </section>
       <section className="border-t border-white/10 py-20">
         <div className="wrap">
-          <div className="flex items-end justify-between gap-6"><h2 className="display text-4xl md:text-5xl">More programmes</h2><Link href="/programmes/" className="link-u text-xs font-semibold uppercase tracking-[0.18em]">View all</Link></div>
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3"><h2 className="display text-[clamp(2rem,7vw,3rem)]">More programmes</h2><Link href="/programmes/" className="link-u text-xs font-semibold uppercase tracking-[0.18em]">View all</Link></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{others.map((o, i) => <ProgrammeCard key={o.slug} p={o} index={business.programmes.indexOf(o) ?? i} />)}</div>
         </div>
       </section>
