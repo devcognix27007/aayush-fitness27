@@ -250,3 +250,18 @@ Phase 2 records **manual** payments only. `lib/razorpay.ts` contains order creat
 7. **Reports:** revenue by plan/method, churn & retention cohorts, lead-source ROI, CSV/Excel export.
 8. **Staff:** session revocation on role/password change, 2FA for admins, invite-by-email.
 9. **Platform:** background job queue (Inngest / QStash), Sentry, E2E tests (Playwright), CI pipeline.
+
+---
+
+## Public marketing website (`site/`) — GitHub Pages
+
+A separate, fully static marketing site lives in [`site/`](site/README.md) (Next.js static export). It does not touch this platform's code, database or API, and the root `tsconfig.json` excludes it.
+
+- Live: https://devcognix27007.github.io/aayush-fitness27/
+- All business content: `site/content/gyms/aayush.ts` (template: one profile file per gym, chosen with `GYM=<slug>`)
+- Run: `cd site && npm install && npm run dev` → http://localhost:3100/aayush-fitness27/
+- Build: `cd site && npm run build` → `site/out/`
+- Deploy: `cd site && scripts/deploy-gh-pages.sh devcognix27007/aayush-fitness27 aayush` (builds and pushes `out/` to the `gh-pages` branch)
+- New gym demo: `cd site && scripts/new-gym.sh <slug>`, edit `content/gyms/<slug>.ts`, then `GYM=<slug> BASE_PATH=/<repo-name> npm run build`
+- Forms open WhatsApp with a prefilled message; set `NEXT_PUBLIC_API_ENDPOINT` to post to this platform's `/api/enquiries` instead (needs CORS for the Pages origin).
+- Images in `site/public/gyms/aayush/` are AI-generated representative images: replace them with authentic gym photos.
